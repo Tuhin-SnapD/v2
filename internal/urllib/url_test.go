@@ -226,6 +226,9 @@ func TestDomainWithoutWWW(t *testing.T) {
 		"https://example.org/":         "example.org",
 		"https://www.sub.example.org/": "sub.example.org",
 		"https://example|org/":         "https://example|org/",
+		// Host names are case-insensitive, so the prefix is stripped whatever its case.
+		"https://WWW.Example.ORG/": "Example.ORG",
+		"https://Www.example.org/": "example.org",
 	}
 
 	for input, expected := range scenarios {

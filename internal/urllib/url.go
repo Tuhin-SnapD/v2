@@ -194,8 +194,14 @@ func Domain(websiteURL string) string {
 }
 
 // DomainWithoutWWW returns the host component without a leading "www." prefix when present.
+// The prefix is matched case-insensitively, since host names are case-insensitive.
 func DomainWithoutWWW(websiteURL string) string {
-	return strings.TrimPrefix(Domain(websiteURL), "www.")
+	domain := Domain(websiteURL)
+	if len(domain) > len("www.") && strings.EqualFold(domain[:len("www.")], "www.") {
+		return domain[len("www."):]
+	}
+
+	return domain
 }
 
 // JoinBaseURLAndPath joins a base URL and a path segment into a single URL string.
