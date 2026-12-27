@@ -44,6 +44,8 @@ var timezoneAbbreviations = [...]namedLocation{
 	{"CDT", chicagoLocation},
 	{"EST", newYorkLocation},
 	{"EDT", newYorkLocation},
+	{"CET", brusselsLocation},
+	{"CEST", brusselsLocation},
 }
 
 // ianaTimezones lists the IANA time zone names found in some feed dates.
@@ -68,15 +70,18 @@ func replaceIANATimezone(value string) (string, *time.Location) {
 }
 
 // timezoneLocation returns the location to parse a date in. Go resolves a time
-// zone abbreviation only with the zones of that location.
+// zone abbreviation only with the zones of that location. The longest matching
+// abbreviation wins, because some abbreviations end with another one: CEST ends
+// with EST.
 func timezoneLocation(value string) *time.Location {
+	location, length := time.UTC, 0
 	for _, timezone := range timezoneAbbreviations {
-		if timezone.location != nil && strings.HasSuffix(value, timezone.name) {
-			return timezone.location
+		if timezone.location != nil && len(timezone.name) > length && strings.HasSuffix(value, timezone.name) {
+			location, length = timezone.location, len(timezone.name)
 		}
 	}
 
-	return time.UTC
+	return location
 }
 
 // withWallClockIn returns the time with the same wall clock time in location.

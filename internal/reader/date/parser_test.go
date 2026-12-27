@@ -64,6 +64,8 @@ var validDates = []struct {
 	{"Mon, 01 Jul 2024 12:00:00 CDT", "2024-07-01T12:00:00-05:00"},
 	{"Mon, 15 Jan 2024 12:00:00 MST", "2024-01-15T12:00:00-07:00"},
 	{"Mon, 01 Jul 2024 12:00:00 MDT", "2024-07-01T12:00:00-06:00"},
+	{"Thu, 25 Feb 2016 00:00:00 CET", "2016-02-25T00:00:00+01:00"},
+	{"Mon, 25 Jul 2016 00:00:00 CEST", "2016-07-25T00:00:00+02:00"},
 	// The abbreviation decides the offset, even when it is wrong for the season.
 	{"Mon, 01 Jul 2024 12:00:00 CST", "2024-07-01T12:00:00-06:00"},
 	{"Mon, 01 Jul 2024 12:00:00 MST", "2024-07-01T12:00:00-07:00"},
@@ -280,6 +282,8 @@ func TestParseTimezone(t *testing.T) {
 		{"Tue, 31 Jan 2023 20:19:00 America/Los_Angeles", "America/Los_Angeles", "PST", -8 * 60 * 60},
 		{"Thu, 25 Feb 2016 00:00:00 Europe/Brussels", "Europe/Brussels", "CET", 1 * 60 * 60},
 		{"Mon, 25 Jul 2016 00:00:00 Europe/Brussels", "Europe/Brussels", "CEST", 2 * 60 * 60},
+		{"Thu, 25 Feb 2016 00:00:00 CET", "Europe/Brussels", "CET", 1 * 60 * 60},
+		{"Mon, 25 Jul 2016 00:00:00 CEST", "Europe/Brussels", "CEST", 2 * 60 * 60},
 		{"Sun, 28 Oct 2018 13:48:00 +0100", "", "", 1 * 60 * 60},
 		{"2017-12-22T22:09:49+00:00", "", "", 0},
 	}
